@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sidebar">
+<h2>Campus Connect</h2>
+<a href="admin_dashboard.html">Admin Dashboard</a>
+<a href="admin_dashboard.html">All Requests</a>
+<a href="student_dashboard.html">Student View</a>
+<a href="index.html">Logout</a>
+</div>
+<div class="main">
+<h1>Admin Dashboard</h1>
+<p style="color:#666;margin-top:8px">Manage all certificate requests</p>
+<div class="cards">
+<div class="card"><h3>Total Requests</h3><h1 id="total">0</h1></div>
+<div class="card"><h3>Approved</h3><h1 id="approved">0</h1></div>
+<div class="card"><h3>Pending</h3><h1 id="pending">0</h1></div>
+</div>
+<input type="text" id="search" placeholder="Search by name, certificate, reason..." onkeyup="loadRequests()" style="max-width:400px">
+<table>
+<tr><th>Student</th><th>Certificate</th><th>Reason</th><th>Date</th><th>Status</th><th>Action</th></tr>
+<tbody id="list"></tbody>
+</table>
+</div>
+<script>
+function loadRequests(){
+  let requests = JSON.parse(localStorage.getItem('requests') || '[]');
+  let q = document.getElementById('search').value.toLowerCase();
+  document.getElementById('total').innerText = requests.length;
+  document.getElementById('approved').innerText = requests.filter(r=>r.status==='Approved').length;
+  document.getElementById('pending').innerText = requests.filter(r=>r.status==='Pending').length;
+  document.getElementById('list').innerHTML = requests.map((r,i)=>{
+    if(q && !(r.type+' '+r.reason+' '+(r.name||'')).toLowerCase().includes(q)) return '';
+    return `<tr><td>${r.name||'Student'}<br><small>${r.usn||''}</small></td><td>${r.type}</td><td>${r.reason}</td><td>${r.date}</td><td><span class="status ${r.status.toLowerCase()}">${r.status}</span></td><td><button onclick="changeStatus(${i},'Approved')" style="background:#16a34a;color:white;border:none;padding:7px 12px;border-radius:6px;cursor:pointer">Approve</button> <button onclick="changeStatus(${i},'Rejected')" style="background:#dc2626;color:white;border:none;padding:7px 12px;border-radius:6px;cursor:pointer">Reject</button></td></tr>`;
+  }).join('');
+}
+function changeStatus(i,status){
+  let requests = JSON.parse(localStorage.getItem('requests') || '[]');
+  requests[i].status = status;
+  localStorage.setItem('requests', JSON.stringify(requests));
+  loadRequests();
+  alert('Request ' + status);
+}
+loadRequests();
+</script>
+</body>
+</html>

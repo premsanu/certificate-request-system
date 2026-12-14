@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sidebar">
+<h2>Campus Connect</h2>
+<a href="student_dashboard.html">Dashboard</a>
+<a href="request_certificate.html">Request Certificate</a>
+<a href="student_dashboard.html">My Requests</a>
+<a href="index.html">Logout</a>
+</div>
+<div class="main">
+<h1>Student Dashboard</h1>
+<p id="welcome"></p>
+<div class="cards">
+<div class="card"><h3>Total Requests</h3><h1 id="total">0</h1></div>
+<div class="card"><h3>Completed</h3><h1 id="completed">0</h1></div>
+<div class="card"><h3>Pending</h3><h1 id="pending">0</h1></div>
+</div>
+<a href="request_certificate.html"><button class="btn" style="width:220px;margin-bottom:20px">+ New Request</button></a>
+<h2 style="margin-bottom:15px">Your Requests History</h2>
+<table>
+<tr><th>Certificate</th><th>Reason</th><th>Date</th><th>Status</th><th>Download</th></tr>
+<tbody id="list"></tbody>
+</table>
+</div>
+<script>
+document.getElementById('welcome').innerText = 'Welcome, ' + (localStorage.getItem('userEmail') || 'Student');
+let requests = JSON.parse(localStorage.getItem('requests') || '[]');
+document.getElementById('total').innerText = requests.length;
+document.getElementById('completed').innerText = requests.filter(r => r.status === 'Approved').length;
+document.getElementById('pending').innerText = requests.filter(r => r.status === 'Pending').length;
+document.getElementById('list').innerHTML = requests.map((r,i) => `<tr><td>${r.type}</td><td>${r.reason}</td><td>${r.date}</td><td><span class="status ${r.status.toLowerCase()}">${r.status}</span></td><td>${r.status === 'Approved' ? `<a href="certificate.html?i=${i}"><button style="background:#1565d8;color:white;border:none;padding:8px 14px;border-radius:6px;cursor:pointer">Download</button></a>` : '-'}</td></tr>`).join('');
+</script>
+</body>
+</html>

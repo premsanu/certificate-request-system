@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Download Certificate</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.certificate{background:white;max-width:850px;margin:30px auto;padding:50px;border:8px double #1565d8;text-align:center}
+.certificate h1{color:#0b3d91;font-size:36px;margin-bottom:10px}
+.certificate h2{margin:25px 0;color:#1565d8}
+.certificate p{font-size:18px;line-height:1.8;margin:12px 0}
+.sign{display:flex;justify-content:space-between;margin-top:60px;font-weight:bold}
+@media print{.no-print{display:none}body{background:white}.certificate{margin:0;max-width:100%}}
+</style>
+</head>
+<body>
+<div class="no-print" style="text-align:center;margin-top:25px">
+<button class="btn" style="width:260px" onclick="window.print()">Print / Download PDF</button>
+<a href="student_dashboard.html"><button class="btn" style="width:180px;background:#555;margin-left:10px">Back</button></a>
+<p style="margin-top:10px;color:#666">In print window, select Save as PDF to download</p>
+</div>
+<div class="certificate">
+<h1>MVJ College of Engineering</h1>
+<p>Bengaluru, Karnataka</p>
+<p>Campus Connect - Certificate Request System</p>
+<h2 id="type">Certificate</h2>
+<p>This is to certify that</p>
+<p><b id="name" style="font-size:26px"></b></p>
+<p>USN / Roll No: <b id="usn"></b></p>
+<p>Branch: <b id="branch">CSE - Data Science</b> &nbsp;|&nbsp; Semester: <b id="sem">4th Sem</b> &nbsp;|&nbsp; Academic Year: <b id="year">2025-2026</b></p>
+<p id="text"></p>
+<div id="marksTable" style="display:none;margin:20px auto;max-width:600px">
+<table style="width:100%;border-collapse:collapse">
+<tr><th style="border:1px solid #0f2f57;padding:10px;background:#0f2f57;color:#f3d27a">Subject</th><th style="border:1px solid #0f2f57;padding:10px;background:#0f2f57;color:#f3d27a">Marks</th><th style="border:1px solid #0f2f57;padding:10px;background:#0f2f57;color:#f3d27a">Grade</th></tr>
+<tr><td style="border:1px solid #999;padding:10px">Data Structures</td><td style="border:1px solid #999;padding:10px">88</td><td style="border:1px solid #999;padding:10px">A</td></tr>
+<tr><td style="border:1px solid #999;padding:10px">DBMS</td><td style="border:1px solid #999;padding:10px">92</td><td style="border:1px solid #999;padding:10px">A+</td></tr>
+<tr><td style="border:1px solid #999;padding:10px">Operating System</td><td style="border:1px solid #999;padding:10px">85</td><td style="border:1px solid #999;padding:10px">A</td></tr>
+<tr><td style="border:1px solid #999;padding:10px">Computer Networks</td><td style="border:1px solid #999;padding:10px">90</td><td style="border:1px solid #999;padding:10px">A+</td></tr>
+<tr><td style="border:1px solid #999;padding:10px">Web Technology</td><td style="border:1px solid #999;padding:10px">95</td><td style="border:1px solid #999;padding:10px">A+</td></tr>
+</table>
+<p style="margin-top:12px"><b>Total: 450 / 500</b> &nbsp; | &nbsp; <b>Percentage: 90%</b> &nbsp; | &nbsp; <b>Result: PASS</b></p>
+</div>
+<p>Date: <b id="date"></b></p>
+<div class="sign"><span>Student Signature</span><span>Principal / Admin Signature</span></div>
+</div>
+<script>
+let i = new URLSearchParams(location.search).get('i');
+let requests = JSON.parse(localStorage.getItem('requests') || '[]');
+let r = requests[i] || requests[requests.length-1];
+if(r){
+document.getElementById('type').innerText = r.type;
+document.getElementById('name').innerText = r.name || 'Student';
+document.getElementById('usn').innerText = r.usn || '-';
+document.getElementById('branch').innerText = r.branch || 'CSE - Data Science';
+document.getElementById('sem').innerText = r.sem || '4th Sem';
+document.getElementById('year').innerText = r.year || '2025-2026';
+document.getElementById('date').innerText = r.date;
+
+let t = r.type || '';
+let p = r.purpose || 'official purpose';
+let msg = '';
+if(t.includes('Bonafide')) msg = 'is a bonafide student of MVJ College of Engineering, Bengaluru, pursuing B.E. programme during the academic year 2026-27. This Bonafide Certificate is issued for ' + p + '.';
+else if(t.includes('Study')) msg = 'is studying in MVJ College of Engineering, Bengaluru, in B.E. programme. His/Her conduct and academic progress are satisfactory. This Study Certificate is issued for ' + p + '.';
+else if(t.includes('Marks')) msg = 'has appeared for the semester examinations conducted by MVJ College of Engineering, Bengaluru. The marks obtained are as per the official marks card issued by the college. This is issued for ' + p + '.';
+else if(t.includes('Transfer') || t.includes('TC')) msg = 'was a student of MVJ College of Engineering, Bengaluru. He/She has left the institution and there are no dues pending. This Transfer Certificate is issued for ' + p + '.';
+else if(t.includes('Character')) msg = 'is a student of MVJ College of Engineering, Bengaluru. During his/her stay in the college, his/her character and conduct have been found to be good. This Character Certificate is issued for ' + p + '.';
+else if(t.includes('Fee')) msg = 'is a student of MVJ College of Engineering, Bengaluru. The fee structure for the academic year 2026-27 is as approved by the college administration. This Fee Structure Certificate is issued for ' + p + '.';
+else msg = 'has been issued this ' + t + ' for the purpose of ' + p + ' and is approved by the college administration.';
+document.getElementById('text').innerText = msg;
+if(t.includes('Marks')) document.getElementById('marksTable').style.display = 'block';
+}
+</script>
+</body>
+</html>

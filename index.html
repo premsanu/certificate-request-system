@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Connect - Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="login-page">
+  <div class="left-panel">
+    <h1>Campus Connect</h1>
+    <p>Certificate Request System</p>
+    <p class="small">Request Bonafide, Transfer, Course Completion and other certificates online. Track status anytime.</p>
+    <div class="features">
+      <div>✓ Online Certificate Request</div>
+      <div>✓ Live Status Tracking</div>
+      <div>✓ Admin Approval System</div>
+    </div>
+  </div>
+  <div class="right-panel">
+    <div class="login-box">
+      <h2>Welcome Back</h2>
+      <p>Login to your account</p>
+      <div class="role-tabs">
+        <button class="role active" onclick="setRole('student',this)">Student</button>
+        <button class="role" onclick="setRole('faculty',this)">Faculty</button>
+        <button class="role" onclick="setRole('admin',this)">Admin</button>
+      </div>
+      <form onsubmit="login(event)">
+        <label>Email / ID</label>
+        <input type="text" id="email" placeholder="Enter email or ID" required>
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password" required>
+        <button type="submit" class="sign-btn">Sign In</button>
+      </form>
+      <p class="demo">Demo: student@test.com / 1234<br>admin@test.com / 1234</p>
+      <p>New Student? <a href="register.html">Register Here</a></p>
+      <p style="font-size:13px;margin-top:12px">For any issues, contact College Office: <b>98765 43210</b></p>
+    </div>
+  </div>
+</div>
+<script>
+let selectedRole = 'student';
+function setRole(role, btn){
+  selectedRole = role;
+  document.querySelectorAll('.role').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function login(e){
+  e.preventDefault();
+  let email = document.getElementById('email').value;
+  let pass = document.getElementById('password').value;
+  if(pass !== '1234'){ alert('Wrong password. Use 1234 for demo'); return; }
+  localStorage.setItem('userEmail', email);
+  localStorage.setItem('userRole', selectedRole);
+  if(selectedRole === 'admin' || selectedRole === 'faculty'){
+    window.location.href = 'admin_dashboard.html';
+  } else {
+    window.location.href = 'student_dashboard.html';
+  }
+}
+</script>
+</body>
+</html>

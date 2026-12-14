@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request Certificate</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sidebar">
+<h2>Campus Connect</h2>
+<a href="student_dashboard.html">Dashboard</a>
+<a href="request_certificate.html">Request Certificate</a>
+<a href="student_dashboard.html">My Requests</a>
+<a href="index.html">Logout</a>
+</div>
+<div class="main">
+<h1>Request Certificate</h1>
+<p style="margin:10px 0 25px;color:#666">Fill details and submit. Admin will approve.</p>
+<div class="card" style="max-width:650px">
+<form onsubmit="submitRequest(event)">
+<label>Student Name</label>
+<input type="text" id="name" placeholder="Enter full name" required>
+<label>USN / Roll No</label>
+<input type="text" id="usn" placeholder="Enter USN" required>
+<label>Branch</label>
+<select id="branch">
+<option selected>CSE - Data Science</option>
+<option>CSE</option>
+<option>ISE</option>
+<option>ECE</option>
+<option>EEE</option>
+<option>Mechanical</option>
+</select>
+<label>Semester</label>
+<select id="sem">
+<option>1st Sem</option>
+<option>2nd Sem</option>
+<option>3rd Sem</option>
+<option selected>4th Sem</option>
+<option>5th Sem</option>
+<option>6th Sem</option>
+<option>7th Sem</option>
+<option>8th Sem</option>
+</select>
+<label>Academic Year</label>
+<input type="text" id="year" value="2025-2026">
+<label>Certificate Type</label>
+<select id="type" required>
+<option value="">Select Certificate</option>
+<option>Bonafide Certificate</option>
+<option>Transfer Certificate</option>
+<option>Course Completion Certificate</option>
+<option>Character Certificate</option>
+<option>Marks Card</option>
+<option>Migration Certificate</option>
+</select>
+<label>Reason</label>
+<textarea id="reason" placeholder="Why do you need this certificate?" required></textarea>
+<button type="submit" class="btn">Submit Request</button>
+</form>
+</div>
+</div>
+<script>
+function submitRequest(e){
+  e.preventDefault();
+  let requests = JSON.parse(localStorage.getItem('requests') || '[]');
+  requests.push({
+    name: document.getElementById('name').value,
+    usn: document.getElementById('usn').value,
+    branch: document.getElementById('branch').value,
+sem: document.getElementById('sem').value,
+year: document.getElementById('year').value,
+purpose: document.getElementById('reason').value,
+    email: localStorage.getItem('userEmail') || '',
+    type: document.getElementById('type').value,
+    reason: document.getElementById('reason').value,
+    date: new Date().toLocaleDateString('en-GB').replaceAll('/','-'),
+    status: 'Pending'
+  });
+  localStorage.setItem('requests', JSON.stringify(requests));
+  alert('Request Submitted Successfully');
+  window.location.href = 'student_dashboard.html';
+}
+</script>
+</body>
+</html>

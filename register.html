@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Register</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="login-page">
+<div class="left-panel">
+<h1>Campus Connect</h1>
+<p>Certificate Request System</p>
+<p class="small">Create your student account to request certificates online.</p>
+</div>
+<div class="right-panel">
+<div class="login-box">
+<h2>Student Register</h2>
+<p>Create new account</p>
+<form onsubmit="register(event)">
+<label>Full Name</label>
+<input type="text" id="name" placeholder="Enter full name" required>
+<label>USN / Roll No</label>
+<input type="text" id="usn" placeholder="Enter USN" required>
+<label>Email</label>
+<input type="email" id="email" placeholder="Enter email" required>
+<label>Password</label>
+<input type="password" id="password" placeholder="Create password" required>
+<button type="submit" class="sign-btn">Register</button>
+</form>
+<p style="margin-top:15px">Already have account? <a href="index.html">Login Here</a></p>
+<p style="font-size:13px">For any issues, contact College Office: <b>98765 43210</b></p>
+</div>
+</div>
+</div>
+<script>
+function register(e){
+e.preventDefault();
+localStorage.setItem('userEmail', document.getElementById('email').value);
+localStorage.setItem('userName', document.getElementById('name').value);
+localStorage.setItem('userRole','student');
+alert('Registration Successful. Please login with password 1234 for demo');
+window.location.href='index.html';
+}
+</script>
+</body>
+</html>
